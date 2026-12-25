@@ -1,7 +1,7 @@
 (() => {
   // era: [pasek, przycisk, tło, karta, tekst, ramka, zaokrąglenie, czcionka, ciemna?]
   const eras = {
-    2016: ['#35267a', '#127a45', '#e6e9ef', '#fff', '#1d2433', '#c5cad6', '3px', 'Verdana,sans-serif'],
+    2016: ['#0072bc', '#00884a', '#f2f2f2', '#fff', '#191919', '#c3c3c3', '3px', 'Verdana,sans-serif'],
     2018: ['#17425c', '#08706a', '#dfe6e9', '#fff', '#17252d', '#bccbd1', '2px', '"Trebuchet MS",sans-serif'],
     2020: ['#2b2d33', '#1f6feb', '#eef0f2', '#fff', '#22252a', '#d5d8dd', '8px', 'Arial,sans-serif'],
     2022: ['#141a2b', '#5b45d6', '#1b2236', '#262f49', '#f2f4ff', '#3b466a', '10px', 'system-ui,sans-serif', true],
