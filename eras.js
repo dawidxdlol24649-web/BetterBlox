@@ -25,4 +25,6 @@
 
   const select = document.createElement('select');
   select.setAttribute('aria-label', 'Era');
-  select.innerHTML = Object.keys(eras).map(y => `<option>${y}
+  select.innerHTML = Object.keys(eras).map(y => `<option>${y
+
+  <script src="theme.js"></script>
