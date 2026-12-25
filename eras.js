@@ -14,7 +14,7 @@
     body{font-family:var(--font)}
     .box,button,input,select{border-radius:var(--radius)}
     input,select{background:var(--card);color:var(--ink)}
-    header select,header .snowbtn{width:auto;margin:0;padding:6px 10px}
+    select{font:inherit;padding:8px;border:1px solid var(--line)}
     .flake{position:fixed;top:-20px;color:#fff;text-shadow:0 0 3px #4a78a8;pointer-events:none;z-index:9;animation:fall linear infinite}
     @keyframes fall{to{transform:translate(40px,105vh) rotate(360deg)}}
     @media (prefers-reduced-motion:reduce){.flake{display:none}}`;
@@ -25,40 +25,4 @@
 
   const select = document.createElement('select');
   select.setAttribute('aria-label', 'Era');
-  select.innerHTML = Object.keys(eras).map(y => `<option>${y}</option>`).join('');
-
-  function apply(year) {
-    const [bar, go, bg, card, ink, line, radius, font, dark] = eras[year];
-    const root = document.documentElement.style;
-    Object.entries({ bar, go, bg, card, ink, line, radius, font })
-      .forEach(([k, v]) => root.setProperty('--' + k, v));
-    root.colorScheme = dark ? 'dark' : 'light';
-    select.value = year;
-    set('bb_era', year);
-  }
-  select.onchange = () => apply(select.value);
-
-  const button = document.createElement('button');
-  button.className = 'alt snowbtn';
-  let flakes = [];
-  function snow(on) {
-    flakes.forEach(f => f.remove());
-    flakes = on ? Array.from({ length: 40 }, () => {
-      const f = document.createElement('span');
-      f.className = 'flake';
-      f.textContent = '❄';
-      f.setAttribute('aria-hidden', 'true');
-      f.style.cssText = `left:${Math.random() * 95}vw;font-size:${8 + Math.random() * 14}px;` +
-        `animation-duration:${6 + Math.random() * 8}s;animation-delay:-${Math.random() * 12}s`;
-      document.body.append(f);
-      return f;
-    }) : [];
-    button.textContent = on ? 'Śnieg: wł.' : 'Śnieg: wył.';
-    set('bb_snow', on ? '1' : '0');
-  }
-  button.onclick = () => snow(!flakes.length);
-
-  document.querySelector('header').append(select, button);
-  apply(Object.hasOwn(eras, get('bb_era')) ? get('bb_era') : '2016');
-  snow(get('bb_snow') !== '0');
-})();
+  select.innerHTML = Object.keys(eras).map(y => `<option>${y}
