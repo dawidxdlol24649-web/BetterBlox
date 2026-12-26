@@ -78,15 +78,124 @@ const avatar = colors => `
 `;
 
 const pages = {
-  home() {
+  async home() {
     if (!me) return login();
 
     app.innerHTML = `
       <div class="box">
         <h1>Hello, ${escapeHTML(me.nick)}!</h1>
-        ${avatar(me.colors)}
+
+        <div style="
+          display:grid;
+          grid-template-columns:180px minmax(0,1fr);
+          gap:25px;
+          align-items:start;
+        " id="home-layout">
+
+          <section style="text-align:center">
+            ${avatar(me.colors)}
+          </section>
+
+          <section style="
+            background:#f5f5f5;
+            border:1px solid #ccc;
+            padding:15px;
+            min-height:180px;
+          ">
+            <h2 style="
+              margin:0 0 15px;
+              padding-bottom:9px;
+              border-bottom:1px solid #ccc;
+              color:#555;
+              font-size:20px;
+            ">Friends</h2>
+
+            <div id="home-friends">Loading friends...</div>
+          </section>
+        </div>
       </div>
     `;
+
+    const friendsBox = document.querySelector('#home-friends');
+
+    try {
+      const requests = await run(
+        db.from('friend_requests')
+          .select('sender_id,receiver_id')
+          .eq('status', 'accepted')
+          .or(`sender_id.eq.${me.id},receiver_id.eq.${me.id}`)
+      );
+
+      const friendIds = requests.map(request =>
+        request.sender_id === me.id
+          ? request.receiver_id
+          : request.sender_id
+      );
+
+      if (!friendIds.length) {
+        friendsBox.innerHTML = `
+          <p style="color:#777;font-size:13px">
+            You don't have any friends yet.
+          </p>
+          <a href="#friends">Find friends</a>
+        `;
+        return;
+      }
+
+      const friends = await run(
+        db.from('profiles')
+          .select('id,nick,head,torso,legs')
+          .in('id', friendIds)
+      );
+
+      friendsBox.innerHTML = `
+        <div style="
+          display:grid;
+          grid-template-columns:repeat(auto-fill,minmax(110px,1fr));
+          gap:12px;
+        ">
+          ${friends.map(friend => `
+            <div style="
+              background:white;
+              border:1px solid #ddd;
+              padding:8px;
+              text-align:center;
+            ">
+              ${avatar({
+                head: friend.head,
+                torso: friend.torso,
+                legs: friend.legs
+              })}
+              <b style="
+                display:block;
+                font-size:13px;
+                overflow-wrap:anywhere;
+              ">${escapeHTML(friend.nick)}</b>
+            </div>
+          `).join('')}
+        </div>
+
+        <p style="margin:15px 0 0">
+          <a href="#friends">View all friends</a>
+        </p>
+      `;
+
+      friendsBox.querySelectorAll('.avatar').forEach(element => {
+        element.style.width = '65px';
+        element.style.height = '95px';
+        element.style.transform = 'scale(.65)';
+        element.style.transformOrigin = 'top center';
+        element.style.margin = '5px auto -25px';
+      });
+    } catch (error) {
+      friendsBox.textContent = 'Could not load friends: ' + error.message;
+    }
+
+    const layout = document.querySelector('#home-layout');
+
+    if (window.innerWidth <= 600) {
+      layout.style.gridTemplateColumns = '1fr';
+    }
   },
 
   games() {
