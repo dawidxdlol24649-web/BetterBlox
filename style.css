@@ -9,17 +9,20 @@
   background: #e8e8e8;
 }
 
-body {
+html, body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 100%;
+}
+
+body {
   background: #e8e8e8;
 }
 
-/* TOP BAR */
+/* HEADER */
 
 .topbar {
   min-height: 54px;
-  padding: 7px 4%;
+  padding: 7px 3%;
   display: flex;
   align-items: center;
   gap: 22px;
@@ -34,13 +37,13 @@ body {
 }
 
 .brand-icon {
-  width: 35px;
-  height: 35px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
   background: #e53b43;
   color: white;
-  font-size: 25px;
+  font-size: 26px;
   font-weight: 900;
   transform: skew(-8deg);
 }
@@ -66,13 +69,12 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: nowrap;
 }
 
 .top-login input {
-  width: 130px;
-  min-width: 0;
+  width: 125px;
   height: 32px;
+  min-width: 0;
   margin: 0;
   padding: 6px 8px;
   border: 1px solid #004d7d;
@@ -81,21 +83,18 @@ body {
 }
 
 .top-login button {
-  height: 32px;
   min-height: 32px;
-  padding: 0 13px;
+  padding: 0 12px;
   background: #eee;
   color: #333;
   border: 1px solid #aaa;
   border-radius: 2px;
   font-weight: bold;
-  cursor: pointer;
 }
 
 #top-login-error {
   color: white;
   font-size: 11px;
-  max-width: 130px;
 }
 
 #user {
@@ -103,63 +102,68 @@ body {
   font-weight: bold;
 }
 
-/* APP */
+/* MAIN */
 
 #app {
   width: 100%;
-  min-height: calc(100vh - 105px);
+  min-height: calc(100vh - 90px);
 }
 
 .landing {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
   margin: 0;
-  display: block;
+  padding: 0;
 }
 
 /* HERO */
 
 .landing-visual {
-  width: 100%;
-  height: clamp(240px, 36vw, 430px);
   position: relative;
+  width: 100%;
+  height: clamp(190px, 28vw, 310px);
+  flex-shrink: 0;
   overflow: hidden;
-  background:
-    url("https://web.archive.org/web/20150429180252im_/http://images.rbxcdn.com/dcbdfaf1c08058e71f65c09f7b98ff04.jpg")
-    center center / cover no-repeat;
+  background-image: url("https://web.archive.org/web/20150429180252im_/http://images.rbxcdn.com/dcbdfaf1c08058e71f65c09f7b98ff04.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .landing-copy {
   position: absolute;
   left: 6%;
-  bottom: 45px;
+  bottom: 20px;
   color: white;
   text-shadow: 0 2px 4px #0008;
 }
 
 .landing-copy h1 {
-  margin: 0 0 10px;
-  font-size: clamp(30px, 4vw, 48px);
-  letter-spacing: -1px;
+  margin: 0 0 7px;
+  font-size: clamp(28px, 4vw, 44px);
   font-weight: 900;
+  letter-spacing: -1px;
 }
 
 .landing-copy p {
   display: inline-block;
   margin: 0;
-  padding: 10px 16px;
+  padding: 8px 13px;
   background: rgba(0, 0, 0, 0.4);
   color: white;
-  font-size: clamp(15px, 2vw, 20px);
+  font-size: clamp(14px, 2vw, 19px);
   font-weight: bold;
   text-shadow: none;
 }
 
-/* SIGN UP */
+/* SIGNUP */
 
 .signup-card {
-  width: min(440px, 92%);
-  margin: 24px auto;
-  padding: 24px;
+  width: min(440px, calc(100% - 28px));
+  margin: 12px auto 20px;
+  padding: 18px 22px;
   background: white;
   border: 1px solid #ccc;
   border-radius: 3px;
@@ -167,27 +171,27 @@ body {
 }
 
 .signup-card h2 {
-  margin: 0 0 7px;
+  margin: 0 0 5px;
   color: #333;
-  font-size: 27px;
+  font-size: 25px;
 }
 
 .signup-card .tagline {
-  margin: 0 0 23px;
+  margin: 0 0 14px;
   color: #777;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .signup-card form {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 11px;
 }
 
 .signup-card label {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
   color: #555;
   font-size: 13px;
   font-weight: bold;
@@ -195,22 +199,22 @@ body {
 
 .signup-card input {
   width: 100%;
-  height: 39px;
+  height: 36px;
   margin: 0;
-  padding: 9px;
+  padding: 8px;
   border: 1px solid #bbb;
   border-radius: 2px;
   font-size: 14px;
 }
 
 .signup-card button {
-  min-height: 42px;
-  margin-top: 5px;
+  min-height: 39px;
+  margin-top: 3px;
   background: #75ad35;
   border: 1px solid #65972e;
   border-radius: 3px;
   color: white;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -220,24 +224,23 @@ body {
 }
 
 .signup-card > p:last-child {
-  margin-top: 22px;
+  margin: 13px 0 0;
   color: #777;
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 .auth-error {
   color: #c0392b;
   font-size: 13px;
-  min-height: 16px;
 }
 
 /* OTHER PAGES */
 
 .box {
-  margin: 25px auto;
-  padding: 22px;
-  width: min(1000px, 92%);
+  width: min(1000px, 94%);
+  margin: 20px auto;
+  padding: 20px;
   background: white;
   border: 1px solid #ccc;
   border-radius: 3px;
@@ -264,9 +267,7 @@ body {
   position: relative;
 }
 
-.head,
-.torso,
-.legs {
+.head, .torso, .legs {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -293,33 +294,33 @@ body {
   background: #333;
 }
 
-button {
-  cursor: pointer;
-}
-
 input {
   font-family: inherit;
 }
 
+button {
+  cursor: pointer;
+}
+
 footer {
-  padding: 18px;
+  padding: 12px;
   color: #888;
   text-align: center;
   font-size: 11px;
 }
 
-/* TABLET AND MOBILE */
+/* MOBILE */
 
 @media (max-width: 760px) {
   .topbar {
-    min-height: 54px;
+    min-height: 52px;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 9px;
     padding: 8px 12px;
   }
 
   .top-nav {
-    gap: 14px;
+    gap: 13px;
   }
 
   .top-login {
@@ -329,8 +330,8 @@ footer {
   }
 
   .top-login input {
-    width: auto;
     flex: 1;
+    width: auto;
   }
 
   .top-login button {
@@ -338,25 +339,29 @@ footer {
   }
 
   .landing-visual {
-    height: 260px;
+    height: 205px;
   }
 
   .landing-copy {
     left: 5%;
-    bottom: 24px;
+    bottom: 15px;
   }
 
   .landing-copy h1 {
-    font-size: 32px;
+    font-size: 29px;
   }
 
   .landing-copy p {
-    font-size: 15px;
-    padding: 8px 12px;
+    padding: 7px 10px;
+    font-size: 14px;
   }
 
   .signup-card {
-    margin: 18px auto;
-    padding: 20px;
+    margin: 10px auto 16px;
+    padding: 16px;
+  }
+
+  .signup-card h2 {
+    font-size: 23px;
   }
 }
