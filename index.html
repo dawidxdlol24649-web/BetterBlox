@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BetterBlox</title>
+  <title>Better18</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,53 +12,31 @@
 <header class="topbar">
   <a class="brand" href="#home">
     <span class="brand-icon">B</span>
+    <span class="brand-name">BETTER18</span>
   </a>
 
   <nav class="top-nav">
     <a href="#home">Home</a>
     <a href="#games">Games</a>
-    <a href="#avatar">Avatar</a>
   </nav>
 
-  <div class="top-search">
-    <input type="search" placeholder="Search BetterBlox...">
-  </div>
+  <form id="top-login" class="top-login">
+    <input name="nick" placeholder="Username"
+      autocomplete="username" required>
+    <input name="pass" type="password"
+      placeholder="Password"
+      autocomplete="current-password" required>
+    <button type="submit">Log In</button>
+    <span id="top-login-error"></span>
+  </form>
 
-  <div class="top-actions">
-    <a href="#friends">Messages</a>
-    <div id="user"></div>
-  </div>
+  <div id="user"></div>
 </header>
 
-<div class="site-layout">
-
-  <aside class="sidebar">
-    <div class="sidebar-section">
-      <h3>DISCOVER</h3>
-      <a href="#home">⌂ Home</a>
-      <a href="#games">▦ Games</a>
-      <a href="#avatar">♙ Avatar</a>
-      <a href="#friends">♧ Friends</a>
-    </div>
-
-    <div class="sidebar-section">
-      <h3>YOUR ACCOUNT</h3>
-      <a href="#avatar">Character</a>
-      <a href="#friends">Connections</a>
-    </div>
-
-    <div class="sidebar-footer">
-      BetterBlox<br>
-      Classic experience
-    </div>
-  </aside>
-
-  <main id="app"></main>
-
-</div>
+<main id="app"></main>
 
 <footer>
-  BetterBlox is an independent fan project and is not affiliated with Roblox Corporation.
+  Better18 is an independent fan project and is not affiliated with Roblox Corporation.
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
