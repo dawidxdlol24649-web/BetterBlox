@@ -11,7 +11,7 @@ const games = [
 
 // SUPABASE CONFIGURATION
 const SUPABASE_URL = 'https://caintdyewpyvarjtumzf.supabase.co';
-const SUPABASE_KEY = 'WKLEJ_TUTAJ_PUBLISHABLE_KEY';
+const SUPABASE_KEY = 'sb_publishable_pgiyhRwCTbboJpBYfpRZpg_bDA6cpHQ';
 
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
