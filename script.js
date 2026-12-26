@@ -1,3 +1,4 @@
+
 const app = document.querySelector('#app');
 const userBox = document.querySelector('#user');
 const topLogin = document.querySelector('#top-login');
@@ -62,7 +63,9 @@ async function loadMe(session = null) {
       head: profile.head,
       torso: profile.torso,
       legs: profile.legs
-    }
+    },
+    birthday: profile.birthday || null,
+    gender: profile.gender || null
   };
 }
 
@@ -390,6 +393,27 @@ function bindTopLogin() {
 }
 
 function login() {
+  const months = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+
+  const monthOptions = months.map((month, index) =>
+    '<option value="' + String(index + 1).padStart(2, '0') + '">' +
+    month + '</option>'
+  ).join('');
+
+  const dayOptions = Array.from({ length: 31 }, (_, index) =>
+    '<option value="' + String(index + 1).padStart(2, '0') + '">' +
+    (index + 1) + '</option>'
+  ).join('');
+
+  const currentYear = new Date().getFullYear();
+  const yearOptions = Array.from(
+    { length: currentYear - 1920 + 1 },
+    (_, index) => currentYear - index
+  ).map(year => '<option value="' + year + '">' + year + '</option>').join('');
+
   app.innerHTML = `
     <section class="landing">
       <div class="landing-visual">
@@ -400,36 +424,61 @@ function login() {
       </div>
 
       <section class="signup-card">
-        <h2>Sign Up</h2>
-        <p class="tagline">Create your free Better18 account</p>
+        <h2>SIGN UP AND START HAVING FUN!</h2>
 
         <form id="signup-form">
-          <label>
-            Username
-            <input name="nick"
-              autocomplete="username"
-              minlength="3"
-              maxlength="20"
-              pattern="[A-Za-z0-9_]{3,20}"
-              placeholder="Choose a username"
-              required>
+          <label>Username
+            <input name="nick" autocomplete="username" minlength="3" maxlength="20"
+              pattern="[A-Za-z0-9_]{3,20}" placeholder="Choose a username" required>
           </label>
 
-          <label>
-            Password
-            <input name="pass"
-              type="password"
-              autocomplete="new-password"
-              minlength="6"
-              placeholder="Create a password"
-              required>
+          <label>Password
+            <input name="pass" type="password" autocomplete="new-password"
+              minlength="6" placeholder="Create a password" required>
           </label>
+
+          <label>Confirm Password
+            <input name="confirm" type="password" autocomplete="new-password"
+              minlength="6" placeholder="Confirm your password" required>
+          </label>
+
+          <fieldset class="birthday-fields">
+            <legend>Birthday</legend>
+            <div class="birthday-selects">
+              <select name="month" aria-label="Birth month" required>
+                <option value="">Month</option>
+                ${monthOptions}
+              </select>
+              <select name="day" aria-label="Birth day" required>
+                <option value="">Day</option>
+                ${dayOptions}
+              </select>
+              <select name="year" aria-label="Birth year" required>
+                <option value="">Year</option>
+                ${yearOptions}
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset class="gender-fields">
+            <legend>Gender</legend>
+            <div class="gender-options">
+              <label class="gender-option">
+                <input type="radio" name="gender" value="male">
+                <span aria-hidden="true">♂</span><span>Male</span>
+              </label>
+              <label class="gender-option">
+                <input type="radio" name="gender" value="female">
+                <span aria-hidden="true">♀</span><span>Female</span>
+              </label>
+            </div>
+          </fieldset>
 
           <button type="submit" id="signup-submit">Sign Up</button>
         </form>
 
         <p class="auth-error" id="signup-error" role="alert"></p>
-        <p>Already have an account? Log in from the blue bar above.</p>
+        <p class="signup-login-note">Already have an account? Log in from the blue bar above.</p>
       </section>
     </section>
   `;
@@ -440,12 +489,16 @@ function login() {
 
   form.onsubmit = async event => {
     event.preventDefault();
-
     errorBox.textContent = '';
     button.disabled = true;
 
     const nick = form.elements.nick.value.trim().toLowerCase();
     const password = form.elements.pass.value;
+    const confirmPassword = form.elements.confirm.value;
+    const month = Number(form.elements.month.value);
+    const day = Number(form.elements.day.value);
+    const year = Number(form.elements.year.value);
+    const gender = form.elements.gender.value || null;
 
     try {
       if (!/^[a-z0-9_]{3,20}$/.test(nick)) {
@@ -455,6 +508,28 @@ function login() {
       if (password.length < 6) {
         throw new Error('Password must contain at least 6 characters.');
       }
+
+      if (password !== confirmPassword) {
+        throw new Error('Passwords do not match.');
+      }
+
+      if (!month || !day || !year) {
+        throw new Error('Please select your birthday.');
+      }
+
+      const checkDate = new Date(Date.UTC(year, month - 1, day));
+
+      if (
+        checkDate.getUTCFullYear() !== year ||
+        checkDate.getUTCMonth() !== month - 1 ||
+        checkDate.getUTCDate() !== day
+      ) {
+        throw new Error('Please enter a valid birthday.');
+      }
+
+      const birthday = year + '-' +
+        String(month).padStart(2, '0') + '-' +
+        String(day).padStart(2, '0');
 
       const result = await run(
         db.auth.signUp({
@@ -466,11 +541,17 @@ function login() {
         })
       );
 
-      if (!result.session) {
+      if (!result.session || !result.user) {
         throw new Error(
           'Account created but no session was returned. Check Supabase email confirmation settings.'
         );
       }
+
+      await run(
+        db.from('profiles')
+          .update({ birthday, gender })
+          .eq('id', result.user.id)
+      );
 
       await loadMe(result.session);
 
