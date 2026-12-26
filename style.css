@@ -394,3 +394,170 @@ footer {
     display: none;
   }
 }
+
+
+/* BETTERBLOX 2016 THEME */
+
+:root {
+  --ink: #393b3d;
+  --bg: #e3e3e3;
+  --card: #fff;
+  --bar: #00a2ff;
+  --blue: #00a2ff;
+  --blue-hover: #0088d4;
+  --line: #c7c7c7;
+  --muted: #777;
+}
+
+body {
+  background: #e3e3e3;
+  color: #393b3d;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* BLUE TOP NAVIGATION */
+
+.topbar {
+  background: #00a2ff;
+  border-bottom: 1px solid #008bd9;
+  box-shadow: none;
+  min-height: 50px;
+  padding: 0 18px;
+  gap: 14px;
+}
+
+.topbar a,
+.top-actions a {
+  color: white;
+  font-weight: bold;
+}
+
+.topbar a:hover,
+.top-actions a:hover {
+  color: #e4f5ff;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  background: white;
+  color: #00a2ff;
+  border: 1px solid #e5e5e5;
+  border-radius: 2px;
+  transform: none;
+  font: 900 25px Arial Black, Arial;
+}
+
+.top-nav a {
+  padding: 16px 13px;
+  font-size: 14px;
+  border-radius: 0;
+}
+
+.top-nav a:hover {
+  background: #008bd9;
+}
+
+.top-search input {
+  background: white;
+  color: #333;
+  border: 1px solid #008bd9;
+  border-radius: 2px;
+  min-height: 30px;
+}
+
+#user {
+  color: white;
+}
+
+/* CLASSIC SIDEBAR */
+
+.sidebar {
+  background: #f2f2f2;
+  border-right: 1px solid #ccc;
+}
+
+.sidebar-section h3 {
+  color: #777;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+.sidebar-section a {
+  color: #444;
+  border-radius: 0;
+  font-weight: normal;
+  padding: 9px 10px;
+}
+
+.sidebar-section a:hover {
+  background: #ddd;
+  color: #0077bd;
+}
+
+/* CLASSIC PANELS */
+
+.box {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+h1 {
+  font-size: 25px;
+  color: #333;
+}
+
+h2 {
+  font-size: 20px;
+  color: #333;
+}
+
+/* BUTTONS */
+
+button {
+  background: #00a2ff;
+  border: 1px solid #008bd9;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+button:hover {
+  background: #008bd9;
+}
+
+button.alt {
+  background: #888;
+  border-color: #777;
+}
+
+/* INPUTS */
+
+input {
+  border-radius: 2px;
+  border: 1px solid #aaa;
+}
+
+input:focus {
+  outline: 1px solid #00a2ff;
+}
+
+/* FOOTER */
+
+footer {
+  background: #f2f2f2;
+  border-top: 1px solid #ccc;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .topbar {
+    background: #00a2ff;
+  }
+
+  .top-nav a {
+    padding: 10px;
+  }
+}
