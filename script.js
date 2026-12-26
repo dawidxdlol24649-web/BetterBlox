@@ -6,8 +6,8 @@ const games = [
 ];
 
 // WKLEJ SWOJE DANE Z SUPABASE (tylko klucz publishable/anon!)
-const SUPABASE_URL = 'https://TWOJ-PROJEKT.supabase.co';
-const SUPABASE_KEY = 'TWOJ_KLUCZ_PUBLISHABLE';
+const SUPABASE_URL = https://supabase.com/dashboard/project/caintdyewpyvarjtumzf;
+const SUPABASE_KEY = 'sb_publishable_bbT9VGnwZVMkCmx7pI8mFQ_KT4San3G';
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let me = null;
 
