@@ -83,7 +83,7 @@ const pages = {
 
     app.innerHTML = `
       <div class="box">
-        <h1>Welcome, ${escapeHTML(me.nick)}!</h1>
+        <h1>Hello, ${escapeHTML(me.nick)}!</h1>
         ${avatar(me.colors)}
       </div>
     `;
