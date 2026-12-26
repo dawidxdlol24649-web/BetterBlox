@@ -1,6 +1,6 @@
-
 const app = document.querySelector('#app');
 const userBox = document.querySelector('#user');
+const topLogin = document.querySelector('#top-login');
 
 const games = [
   ['Wieża przeszkód', '#d9534f'],
@@ -9,7 +9,6 @@ const games = [
   ['Budowanie łódek', '#2a9d8f']
 ];
 
-// SUPABASE
 const SUPABASE_URL = 'https://caintdyewpyvarjtumzf.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_pgiyhRwCTbboJpBYfpRZpg_bDA6cpHQ';
 
@@ -34,7 +33,11 @@ function escapeHTML(value) {
   })[char]);
 }
 
-// USER PROFILE
+function toAuthEmail(nick) {
+  return nick.toLowerCase() + '@accounts.better18.invalid';
+}
+
+// PROFILE
 async function loadMe(session = null) {
   if (!session) {
     const data = await run(db.auth.getSession());
@@ -69,7 +72,7 @@ const avatar = colors => `
   <div class="avatar">
     <div class="head" style="background:${colors.head}"></div>
     <div class="torso" style="background:${colors.torso}"></div>
-    <div class="legs" style="color:${colors.legs}"></div>
+    <div class="legs" style="background:${colors.legs}"></div>
   </div>
 `;
 
@@ -88,9 +91,11 @@ const pages = {
 
   games() {
     app.innerHTML = `
-      <h1>Games</h1>
-      <input id="q" placeholder="Search games">
-      <div class="grid" id="list"></div>
+      <div class="box">
+        <h1>Games</h1>
+        <input id="q" placeholder="Search games">
+        <div class="grid" id="list"></div>
+      </div>
     `;
 
     const list = document.querySelector('#list');
@@ -101,15 +106,16 @@ const pages = {
           game[0].toLowerCase().includes(query.toLowerCase())
         )
         .map(([name, color]) => `
-          <div class="box">
-            <div class="thumb" style="background-color:${color}"></div>
+          <div class="thumb" style="background-color:${color}">
             <b>${escapeHTML(name)}</b>
             <p><button>Play</button></p>
           </div>
         `).join('') || 'No games found.';
 
       list.querySelectorAll('button').forEach(button => {
-        button.onclick = () => button.textContent = 'Coming soon';
+        button.onclick = () => {
+          button.textContent = 'Coming soon';
+        };
       });
     };
 
@@ -237,7 +243,7 @@ const pages = {
           <input name="nick" placeholder="Player username" required>
           <button type="submit">Send request</button>
         </form>
-        <p class="error" id="err"></p>
+        <p id="err"></p>
       </div>
 
       <div class="box">
@@ -248,8 +254,9 @@ const pages = {
             <button data-act="accept" data-id="${request.id}">
               Accept
             </button>
-            <button class="alt" data-act="reject"
-              data-id="${request.id}">Reject</button>
+            <button data-act="reject" data-id="${request.id}">
+              Reject
+            </button>
           </p>
         `)}
       </div>
@@ -272,8 +279,9 @@ const pages = {
         ${rows(sent, request => `
           <p>
             <b>${getNick(request.receiver_id)}</b>
-            <button class="alt" data-act="cancel"
-              data-id="${request.id}">Cancel</button>
+            <button data-act="cancel" data-id="${request.id}">
+              Cancel
+            </button>
           </p>
         `)}
       </div>
@@ -361,136 +369,145 @@ const pages = {
   }
 };
 
-// AUTHENTICATION
+// TOP LOGIN
+function bindTopLogin() {
+  if (!topLogin) return;
+
+  topLogin.hidden = !!me;
+
+  topLogin.onsubmit = async event => {
+    event.preventDefault();
+
+    const errorBox = document.querySelector('#top-login-error');
+    const button = topLogin.querySelector('button');
+
+    errorBox.textContent = '';
+    button.disabled = true;
+
+    const nick = topLogin.elements.nick.value.trim().toLowerCase();
+    const password = topLogin.elements.pass.value;
+
+    try {
+      if (!/^[a-z0-9_]{3,20}$/.test(nick)) {
+        throw new Error('Invalid username.');
+      }
+
+      await run(
+        db.auth.signInWithPassword({
+          email: toAuthEmail(nick),
+          password
+        })
+      );
+
+      await loadMe();
+
+      if (!me) throw new Error('Profile not found.');
+
+      location.hash = 'home';
+      await render();
+
+    } catch (error) {
+      errorBox.textContent =
+        error.message === 'Invalid login credentials'
+          ? 'Wrong username or password.'
+          : error.message;
+    } finally {
+      button.disabled = false;
+    }
+  };
+}
+
+// SIGNUP PAGE
 function login() {
   app.innerHTML = `
-    <div class="box auth-box">
-      <h1>Welcome to Better18</h1>
-      <p>You Make the Game.</p>
-
-      <div class="auth-tabs">
-        <button type="button" id="show-login">Log In</button>
-        <button type="button" id="show-signup" class="alt">
-          Sign Up
-        </button>
+    <section class="landing">
+      <div class="landing-visual">
+        <div class="landing-copy">
+          <h1>You Make the Game</h1>
+          <p>Discover, create and play with the Better18 community.</p>
+        </div>
       </div>
 
-      <form id="auth-form">
-        <label>
-          Username
-          <input name="nick"
-            autocomplete="username"
-            minlength="3"
-            maxlength="20"
-            pattern="[A-Za-z0-9_]{3,20}"
-            required>
-        </label>
+      <section class="signup-card">
+        <h2>Sign Up</h2>
+        <p class="tagline">Create your free Better18 account</p>
 
-        <label>
-          Password
-          <input name="pass"
-            type="password"
-            autocomplete="current-password"
-            minlength="6"
-            required>
-        </label>
+        <form id="signup-form">
+          <label>
+            Username
+            <input name="nick"
+              autocomplete="username"
+              minlength="3"
+              maxlength="20"
+              pattern="[A-Za-z0-9_]{3,20}"
+              placeholder="Choose a username"
+              required>
+          </label>
 
-        <button type="submit" id="auth-submit">Log In</button>
-      </form>
+          <label>
+            Password
+            <input name="pass"
+              type="password"
+              autocomplete="new-password"
+              minlength="6"
+              placeholder="Create a password"
+              required>
+          </label>
 
-      <p class="error" id="auth-error" role="alert"></p>
-    </div>
+          <button type="submit" id="signup-submit">
+            Sign Up
+          </button>
+        </form>
+
+        <p class="auth-error" id="signup-error" role="alert"></p>
+
+        <p>Already have an account? Log in from the blue bar above.</p>
+      </section>
+    </section>
   `;
 
-  const form = app.querySelector('#auth-form');
-  const errorBox = app.querySelector('#auth-error');
-  const submit = app.querySelector('#auth-submit');
-
-  let mode = 'login';
-
-  // Internal alias for Supabase Auth.
-  // Never displayed in the Better18 interface.
-  const toAuthEmail = nick =>
-    nick.toLowerCase() + '@accounts.better18.invalid';
-
-  function setMode(nextMode) {
-    mode = nextMode;
-    errorBox.textContent = '';
-
-    submit.textContent =
-      mode === 'login' ? 'Log In' : 'Create Account';
-
-    form.elements.pass.autocomplete =
-      mode === 'login' ? 'current-password' : 'new-password';
-
-    app.querySelector('#show-login')
-      .classList.toggle('alt', mode !== 'login');
-
-    app.querySelector('#show-signup')
-      .classList.toggle('alt', mode !== 'signup');
-  }
-
-  app.querySelector('#show-login').onclick =
-    () => setMode('login');
-
-  app.querySelector('#show-signup').onclick =
-    () => setMode('signup');
+  const form = document.querySelector('#signup-form');
+  const errorBox = document.querySelector('#signup-error');
+  const button = document.querySelector('#signup-submit');
 
   form.onsubmit = async event => {
     event.preventDefault();
 
     errorBox.textContent = '';
-    submit.disabled = true;
+    button.disabled = true;
 
     const nick = form.elements.nick.value.trim().toLowerCase();
     const password = form.elements.pass.value;
 
     try {
       if (!/^[a-z0-9_]{3,20}$/.test(nick)) {
-        throw new Error(
-          'Username must be 3-20 characters: letters, numbers or _.'
-        );
+        throw new Error('Username must be 3-20 characters.');
       }
 
       if (password.length < 6) {
+        throw new Error('Password must contain at least 6 characters.');
+      }
+
+      const result = await run(
+        db.auth.signUp({
+          email: toAuthEmail(nick),
+          password,
+          options: {
+            data: { nick }
+          }
+        })
+      );
+
+      if (!result.session) {
         throw new Error(
-          'Password must contain at least 6 characters.'
+          'Account created but no session was returned. Email confirmation or Supabase auth settings may need changes.'
         );
       }
 
-      const email = toAuthEmail(nick);
-
-      if (mode === 'signup') {
-        const result = await run(
-          db.auth.signUp({
-            email,
-            password,
-            options: {
-              data: { nick }
-            }
-          })
-        );
-
-        if (!result.session) {
-          throw new Error(
-            'Supabase did not create a session. Check email confirmation settings and alias validation.'
-          );
-        }
-      } else {
-        await run(
-          db.auth.signInWithPassword({
-            email,
-            password
-          })
-        );
-      }
-
-      await loadMe();
+      await loadMe(result.session);
 
       if (!me) {
-        throw new Error(
-          'Profile not found. Check your Supabase profiles trigger.'
-        );
+        throw new Error('Profile not found. Check your Supabase trigger.');
       }
 
       location.hash = 'home';
@@ -498,12 +515,7 @@ function login() {
 
     } catch (error) {
       const messages = {
-        'Invalid login credentials':
-          'Incorrect username or password.',
-
-        'User already registered':
-          'This username is already taken.',
-
+        'User already registered': 'This username is already taken.',
         'Database error saving new user':
           'Could not create profile. Check your profiles trigger.'
       };
@@ -512,7 +524,7 @@ function login() {
         messages[error.message] || error.message;
 
     } finally {
-      submit.disabled = false;
+      button.disabled = false;
     }
   };
 }
@@ -520,6 +532,8 @@ function login() {
 // RENDER
 async function render() {
   if (!authReady) return;
+
+  bindTopLogin();
 
   if (userBox) {
     userBox.innerHTML = me
@@ -564,10 +578,6 @@ db.auth.onAuthStateChange((event, session) => {
       await loadMe(session);
       authReady = true;
       await render();
-
-      if (event === 'SIGNED_IN') {
-        console.log('Better18: session active');
-      }
     } catch (error) {
       app.textContent = 'Supabase error: ' + error.message;
     }
@@ -581,7 +591,6 @@ db.auth.onAuthStateChange((event, session) => {
     authReady = true;
     await render();
   } catch (error) {
-    app.textContent =
-      'Supabase connection error: ' + error.message;
+    app.textContent = 'Supabase connection error: ' + error.message;
   }
 })();
