@@ -1,11 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0072bc">
   <title>Better18</title>
-  <link rel="stylesheet" href="style.css?v=7">
+
+  <link rel="stylesheet" href="style.css?v=8">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 </head>
 <body>
 
@@ -24,10 +27,12 @@
   <form id="top-login" class="top-login">
     <input
       name="nick"
+      type="text"
       placeholder="Username"
       autocomplete="username"
       required
     >
+
     <input
       name="pass"
       type="password"
@@ -35,6 +40,7 @@
       autocomplete="current-password"
       required
     >
+
     <button type="submit">Log In</button>
     <span id="top-login-error"></span>
   </form>
@@ -48,9 +54,8 @@
   Better18 is an independent fan project and is not affiliated with Roblox Corporation.
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="script.js?v=7"></script>
-<script src="eras.js"></script>
+<script src="eras.js?v=8"></script>
+<script src="script.js?v=8"></script>
 
 </body>
 </html>
