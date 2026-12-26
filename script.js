@@ -37,7 +37,6 @@ function toAuthEmail(nick) {
   return nick.toLowerCase() + '@accounts.better18.invalid';
 }
 
-// PROFILE
 async function loadMe(session = null) {
   if (!session) {
     const data = await run(db.auth.getSession());
@@ -67,7 +66,6 @@ async function loadMe(session = null) {
   };
 }
 
-// AVATAR
 const avatar = colors => `
   <div class="avatar">
     <div class="head" style="background:${colors.head}"></div>
@@ -76,7 +74,6 @@ const avatar = colors => `
   </div>
 `;
 
-// PAGES
 const pages = {
   home() {
     if (!me) return login();
@@ -130,23 +127,15 @@ const pages = {
 
     const colors = { ...me.colors };
 
-    const labels = {
-      head: 'Head',
-      torso: 'Torso',
-      legs: 'Legs'
-    };
-
     app.innerHTML = `
       <div class="box">
         <h1>Avatar</h1>
         <div id="preview">${avatar(colors)}</div>
 
-        ${Object.keys(labels).map(part => `
+        ${Object.keys(colors).map(part => `
           <label>
-            ${labels[part]}
-            <input type="color"
-              data-part="${part}"
-              value="${colors[part]}">
+            ${part}
+            <input type="color" data-part="${part}" value="${colors[part]}">
           </label>
         `).join('')}
 
@@ -157,8 +146,7 @@ const pages = {
     app.querySelectorAll('[data-part]').forEach(input => {
       input.oninput = () => {
         colors[input.dataset.part] = input.value;
-        document.querySelector('#preview').innerHTML =
-          avatar(colors);
+        document.querySelector('#preview').innerHTML = avatar(colors);
       };
 
       input.onchange = async () => {
@@ -184,8 +172,7 @@ const pages = {
   async friends() {
     if (!me) return login();
 
-    app.innerHTML =
-      '<div class="box"><h1>Friends</h1>Loading...</div>';
+    app.innerHTML = '<div class="box"><h1>Friends</h1>Loading...</div>';
 
     const requests = await run(
       db.from('friend_requests')
@@ -251,12 +238,8 @@ const pages = {
         ${rows(incoming, request => `
           <p>
             <b>${getNick(request.sender_id)}</b>
-            <button data-act="accept" data-id="${request.id}">
-              Accept
-            </button>
-            <button data-act="reject" data-id="${request.id}">
-              Reject
-            </button>
+            <button data-act="accept" data-id="${request.id}">Accept</button>
+            <button data-act="reject" data-id="${request.id}">Reject</button>
           </p>
         `)}
       </div>
@@ -264,13 +247,11 @@ const pages = {
       <div class="box">
         <h2>Your friends</h2>
         ${rows(accepted, request => `
-          <p>
-            <b>${getNick(
-              request.sender_id === me.id
-                ? request.receiver_id
-                : request.sender_id
-            )}</b>
-          </p>
+          <p><b>${getNick(
+            request.sender_id === me.id
+              ? request.receiver_id
+              : request.sender_id
+          )}</b></p>
         `)}
       </div>
 
@@ -279,9 +260,7 @@ const pages = {
         ${rows(sent, request => `
           <p>
             <b>${getNick(request.receiver_id)}</b>
-            <button data-act="cancel" data-id="${request.id}">
-              Cancel
-            </button>
+            <button data-act="cancel" data-id="${request.id}">Cancel</button>
           </p>
         `)}
       </div>
@@ -302,9 +281,7 @@ const pages = {
           );
 
           if (!other) throw new Error('Player not found.');
-          if (other.id === me.id) {
-            throw new Error('You cannot add yourself.');
-          }
+          if (other.id === me.id) throw new Error('You cannot add yourself.');
 
           const existing = await run(
             db.from('friend_requests')
@@ -331,9 +308,7 @@ const pages = {
           await run(
             db.from('friend_requests')
               .update({
-                status: action === 'accept'
-                  ? 'accepted'
-                  : 'rejected'
+                status: action === 'accept' ? 'accepted' : 'rejected'
               })
               .eq('id', id)
               .eq('receiver_id', me.id)
@@ -363,13 +338,11 @@ const pages = {
     };
 
     app.querySelectorAll('[data-act]').forEach(button => {
-      button.onclick = () =>
-        act(button.dataset.act, button.dataset.id);
+      button.onclick = () => act(button.dataset.act, button.dataset.id);
     });
   }
 };
 
-// TOP LOGIN
 function bindTopLogin() {
   if (!topLogin) return;
 
@@ -405,7 +378,6 @@ function bindTopLogin() {
 
       location.hash = 'home';
       await render();
-
     } catch (error) {
       errorBox.textContent =
         error.message === 'Invalid login credentials'
@@ -417,14 +389,13 @@ function bindTopLogin() {
   };
 }
 
-// SIGNUP PAGE
 function login() {
   app.innerHTML = `
     <section class="landing">
       <div class="landing-visual">
         <div class="landing-copy">
-          <h1>You Make the Game</h1>
-          <p>Discover, create and play with the Better18 community.</p>
+          <h1>BETTER18</h1>
+          <p>You Make the Game</p>
         </div>
       </div>
 
@@ -454,13 +425,10 @@ function login() {
               required>
           </label>
 
-          <button type="submit" id="signup-submit">
-            Sign Up
-          </button>
+          <button type="submit" id="signup-submit">Sign Up</button>
         </form>
 
         <p class="auth-error" id="signup-error" role="alert"></p>
-
         <p>Already have an account? Log in from the blue bar above.</p>
       </section>
     </section>
@@ -500,19 +468,16 @@ function login() {
 
       if (!result.session) {
         throw new Error(
-          'Account created but no session was returned. Email confirmation or Supabase auth settings may need changes.'
+          'Account created but no session was returned. Check Supabase email confirmation settings.'
         );
       }
 
       await loadMe(result.session);
 
-      if (!me) {
-        throw new Error('Profile not found. Check your Supabase trigger.');
-      }
+      if (!me) throw new Error('Profile not found. Check your Supabase trigger.');
 
       location.hash = 'home';
       await render();
-
     } catch (error) {
       const messages = {
         'User already registered': 'This username is already taken.',
@@ -520,16 +485,13 @@ function login() {
           'Could not create profile. Check your profiles trigger.'
       };
 
-      errorBox.textContent =
-        messages[error.message] || error.message;
-
+      errorBox.textContent = messages[error.message] || error.message;
     } finally {
       button.disabled = false;
     }
   };
 }
 
-// RENDER
 async function render() {
   if (!authReady) return;
 
@@ -537,8 +499,7 @@ async function render() {
 
   if (userBox) {
     userBox.innerHTML = me
-      ? `${escapeHTML(me.nick)}
-         <button class="alt" id="logout">Log out</button>`
+      ? `${escapeHTML(me.nick)} <button id="logout">Log out</button>`
       : '';
   }
 
@@ -558,9 +519,7 @@ async function render() {
   }
 
   const page = location.hash.slice(1);
-  const selected = Object.hasOwn(pages, page)
-    ? pages[page]
-    : pages.home;
+  const selected = Object.hasOwn(pages, page) ? pages[page] : pages.home;
 
   try {
     await selected();
@@ -571,7 +530,6 @@ async function render() {
 
 addEventListener('hashchange', render);
 
-// AUTH STATE
 db.auth.onAuthStateChange((event, session) => {
   setTimeout(async () => {
     try {
@@ -584,7 +542,6 @@ db.auth.onAuthStateChange((event, session) => {
   }, 0);
 });
 
-// INITIAL LOAD
 (async () => {
   try {
     await loadMe();
