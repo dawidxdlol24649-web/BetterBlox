@@ -1,264 +1,362 @@
 
-:root {
-  color-scheme: light;
-  --ink: #393939;
-  --bg: #e7e7e7;
-  --card: #ffffff;
-  --bar: #0876ad;
-  --go: #72ad35;
-  --line: #c8c8c8;
-}
-
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #393b3d;
+  background: #e8e8e8;
 }
 
 body {
   margin: 0;
-  font: 15px/1.5 Arial, Helvetica, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
+  min-height: 100vh;
+  background: #e8e8e8;
 }
 
 /* TOP BAR */
 
-header {
-  min-height: 84px;
+.topbar {
+  min-height: 54px;
+  padding: 7px 4%;
   display: flex;
   align-items: center;
-  gap: 26px;
-  padding: 12px 4%;
-  background: var(--bar);
+  gap: 22px;
+  background: #0066a4;
   color: white;
-  box-shadow: 0 2px 4px #0002;
 }
 
-header a {
-  color: white;
+.brand {
+  display: flex;
+  align-items: center;
   text-decoration: none;
 }
 
-.logo {
-  font-size: 0 !important;
-  font-weight: 900;
-  display: flex;
-  align-items: center;
-}
-
-.logo::before {
-  content: "B";
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  background: #e94350;
+.brand-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  background: #e53b43;
   color: white;
-  font: italic 900 34px Arial, sans-serif;
-  transform: skew(-7deg);
+  font-size: 25px;
+  font-weight: 900;
+  transform: skew(-8deg);
 }
 
-nav {
+.brand-name {
+  display: none !important;
+}
+
+.top-nav {
   display: flex;
-  align-items: center;
-  gap: 28px;
-  flex: 1;
+  gap: 20px;
 }
 
-nav a {
-  font-size: 17px;
+.top-nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
   font-weight: bold;
 }
 
-nav a:hover {
-  text-decoration: underline;
+.top-login {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
 }
 
-/* MAIN CONTENT */
-
-main {
-  width: 100%;
-  max-width: none;
-  margin: 0 auto;
-  padding: 0 0 40px;
-  min-height: 70vh;
-}
-
-/* HERO IMAGE */
-
-main::before {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 490px;
-  background-image:
-    linear-gradient(
-      to bottom,
-      transparent 45%,
-      rgba(0, 0, 0, 0.48) 100%
-    ),
-    url("https://web.archive.org/web/20150429180252im_/http://images.rbxcdn.com/dcbdfaf1c08058e71f65c09f7b98ff04.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  margin-bottom: 30px;
-}
-
-/* SIGN UP CARD */
-
-.box {
-  width: min(620px, calc(100% - 32px));
-  margin: 30px auto;
-  padding: 32px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  box-shadow: 0 1px 4px #0001;
-}
-
-.box h1 {
-  margin: 0 0 18px;
-  font-size: 34px;
-  color: #292929;
-}
-
-.box h2 {
-  font-size: 23px;
-}
-
-/* INPUTS */
-
-input {
-  display: block;
-  width: 100%;
-  min-height: 48px;
-  margin: 10px 0 18px;
-  padding: 10px 14px;
-  border: 1px solid #c8c8c8;
+.top-login input {
+  width: 130px;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid #004d7d;
   border-radius: 2px;
-  background: white;
+  font-size: 12px;
+}
+
+.top-login button {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 13px;
+  background: #eee;
   color: #333;
-  font: 16px Arial, sans-serif;
-}
-
-input:focus {
-  outline: 2px solid #168ac4;
-  outline-offset: 1px;
-}
-
-input[type="color"] {
-  height: 44px;
-  padding: 2px;
-}
-
-/* BUTTONS */
-
-button {
-  min-height: 46px;
-  padding: 10px 22px;
-  border: 0;
-  border-radius: 3px;
-  background: var(--go);
-  color: white;
-  font: bold 17px Arial, sans-serif;
+  border: 1px solid #aaa;
+  border-radius: 2px;
+  font-weight: bold;
   cursor: pointer;
 }
 
-button:hover {
-  filter: brightness(0.94);
+#top-login-error {
+  color: white;
+  font-size: 11px;
+  max-width: 130px;
 }
 
-button.alt {
-  background: #596176;
+#user {
+  font-size: 13px;
+  font-weight: bold;
 }
 
-/* GAME GRID */
+/* APP */
+
+#app {
+  width: 100%;
+  min-height: calc(100vh - 105px);
+}
+
+.landing {
+  width: 100%;
+  margin: 0;
+  display: block;
+}
+
+/* HERO */
+
+.landing-visual {
+  width: 100%;
+  height: clamp(240px, 36vw, 430px);
+  position: relative;
+  overflow: hidden;
+  background:
+    url("https://web.archive.org/web/20150429180252im_/http://images.rbxcdn.com/dcbdfaf1c08058e71f65c09f7b98ff04.jpg")
+    center center / cover no-repeat;
+}
+
+.landing-copy {
+  position: absolute;
+  left: 6%;
+  bottom: 45px;
+  color: white;
+  text-shadow: 0 2px 4px #0008;
+}
+
+.landing-copy h1 {
+  margin: 0 0 10px;
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -1px;
+  font-weight: 900;
+}
+
+.landing-copy p {
+  display: inline-block;
+  margin: 0;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  font-size: clamp(15px, 2vw, 20px);
+  font-weight: bold;
+  text-shadow: none;
+}
+
+/* SIGN UP */
+
+.signup-card {
+  width: min(440px, 92%);
+  margin: 24px auto;
+  padding: 24px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px #0001;
+}
+
+.signup-card h2 {
+  margin: 0 0 7px;
+  color: #333;
+  font-size: 27px;
+}
+
+.signup-card .tagline {
+  margin: 0 0 23px;
+  color: #777;
+  font-size: 14px;
+}
+
+.signup-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.signup-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #555;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.signup-card input {
+  width: 100%;
+  height: 39px;
+  margin: 0;
+  padding: 9px;
+  border: 1px solid #bbb;
+  border-radius: 2px;
+  font-size: 14px;
+}
+
+.signup-card button {
+  min-height: 42px;
+  margin-top: 5px;
+  background: #75ad35;
+  border: 1px solid #65972e;
+  border-radius: 3px;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.signup-card button:hover {
+  background: #659d2b;
+}
+
+.signup-card > p:last-child {
+  margin-top: 22px;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.auth-error {
+  color: #c0392b;
+  font-size: 13px;
+  min-height: 16px;
+}
+
+/* OTHER PAGES */
+
+.box {
+  margin: 25px auto;
+  padding: 22px;
+  width: min(1000px, 92%);
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+}
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 14px;
-  padding: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 15px;
 }
 
 .thumb {
-  height: 140px;
-  margin-bottom: 10px;
-  background-image:
-    linear-gradient(#0002 2px, transparent 2px),
-    linear-gradient(90deg, #0002 2px, transparent 2px);
-  background-size: 22px 22px;
+  min-height: 130px;
+  padding: 12px;
+  background: #f3f3f3;
+  border: 1px solid #ccc;
+  border-radius: 3px;
 }
-
-/* AVATAR */
 
 .avatar {
-  width: 100px;
-  margin: 12px auto;
+  width: 120px;
+  height: 180px;
+  margin: 15px auto;
+  position: relative;
 }
 
-.avatar div {
-  margin: 2px auto;
+.head,
+.torso,
+.legs {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .head {
-  width: 42px;
-  height: 42px;
-  border-radius: 2px;
+  top: 0;
+  width: 55px;
+  height: 55px;
+  background: #f2c078;
 }
 
 .torso {
-  width: 64px;
-  height: 64px;
+  top: 58px;
+  width: 65px;
+  height: 65px;
+  background: #1683c4;
 }
 
 .legs {
-  width: 64px;
-  height: 56px;
-  border-left: 31px solid;
-  border-right: 31px solid;
-  background: transparent;
+  top: 126px;
+  width: 65px;
+  height: 54px;
+  background: #333;
 }
 
-/* MESSAGES */
+button {
+  cursor: pointer;
+}
 
-.error {
-  color: #b00020;
+input {
+  font-family: inherit;
 }
 
 footer {
-  padding: 20px;
+  padding: 18px;
+  color: #888;
   text-align: center;
-  font-size: 12px;
-  color: #777;
+  font-size: 11px;
 }
 
-/* MOBILE */
+/* TABLET AND MOBILE */
 
-@media (max-width: 700px) {
-  header {
+@media (max-width: 760px) {
+  .topbar {
+    min-height: 54px;
     flex-wrap: wrap;
-    gap: 16px;
-    padding: 12px 16px;
+    gap: 10px;
+    padding: 8px 12px;
   }
 
-  nav {
-    gap: 16px;
+  .top-nav {
+    gap: 14px;
   }
 
-  main::before {
-    height: 320px;
+  .top-login {
+    order: 3;
+    width: 100%;
+    margin: 0;
   }
 
-  .box {
-    padding: 22px;
+  .top-login input {
+    width: auto;
+    flex: 1;
   }
 
-  .box h1 {
-    font-size: 28px;
+  .top-login button {
+    flex-shrink: 0;
+  }
+
+  .landing-visual {
+    height: 260px;
+  }
+
+  .landing-copy {
+    left: 5%;
+    bottom: 24px;
+  }
+
+  .landing-copy h1 {
+    font-size: 32px;
+  }
+
+  .landing-copy p {
+    font-size: 15px;
+    padding: 8px 12px;
+  }
+
+  .signup-card {
+    margin: 18px auto;
+    padding: 20px;
   }
 }
