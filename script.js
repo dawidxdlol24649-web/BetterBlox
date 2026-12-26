@@ -9,7 +9,7 @@ const games = [
   ['Budowanie łódek', '#2a9d8f']
 ];
 
-// SUPABASE CONFIGURATION
+// SUPABASE
 const SUPABASE_URL = 'https://caintdyewpyvarjtumzf.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_pgiyhRwCTbboJpBYfpRZpg_bDA6cpHQ';
 
@@ -34,6 +34,7 @@ function escapeHTML(value) {
   })[char]);
 }
 
+// USER PROFILE
 async function loadMe(session = null) {
   if (!session) {
     const data = await run(db.auth.getSession());
@@ -63,6 +64,7 @@ async function loadMe(session = null) {
   };
 }
 
+// AVATAR
 const avatar = colors => `
   <div class="avatar">
     <div class="head" style="background:${colors.head}"></div>
@@ -71,13 +73,14 @@ const avatar = colors => `
   </div>
 `;
 
+// PAGES
 const pages = {
   home() {
     if (!me) return login();
 
     app.innerHTML = `
       <div class="box">
-        <h1>Cześć, ${escapeHTML(me.nick)}!</h1>
+        <h1>Welcome, ${escapeHTML(me.nick)}!</h1>
         ${avatar(me.colors)}
       </div>
     `;
@@ -85,8 +88,8 @@ const pages = {
 
   games() {
     app.innerHTML = `
-      <h1>Gry</h1>
-      <input id="q" placeholder="Szukaj gry">
+      <h1>Games</h1>
+      <input id="q" placeholder="Search games">
       <div class="grid" id="list"></div>
     `;
 
@@ -94,21 +97,25 @@ const pages = {
 
     const draw = query => {
       list.innerHTML = games
-        .filter(game => game[0].toLowerCase().includes(query.toLowerCase()))
+        .filter(game =>
+          game[0].toLowerCase().includes(query.toLowerCase())
+        )
         .map(([name, color]) => `
           <div class="box">
             <div class="thumb" style="background-color:${color}"></div>
             <b>${escapeHTML(name)}</b>
-            <p><button>Graj</button></p>
+            <p><button>Play</button></p>
           </div>
-        `).join('') || 'Brak gier o tej nazwie.';
+        `).join('') || 'No games found.';
 
       list.querySelectorAll('button').forEach(button => {
-        button.onclick = () => button.textContent = 'Wkrótce';
+        button.onclick = () => button.textContent = 'Coming soon';
       });
     };
 
-    document.querySelector('#q').oninput = event => draw(event.target.value);
+    document.querySelector('#q').oninput =
+      event => draw(event.target.value);
+
     draw('');
   },
 
@@ -116,22 +123,27 @@ const pages = {
     if (!me) return login();
 
     const colors = { ...me.colors };
+
     const labels = {
-      head: 'Głowa',
-      torso: 'Tułów',
-      legs: 'Nogi'
+      head: 'Head',
+      torso: 'Torso',
+      legs: 'Legs'
     };
 
     app.innerHTML = `
       <div class="box">
-        <h1>Awatar</h1>
+        <h1>Avatar</h1>
         <div id="preview">${avatar(colors)}</div>
+
         ${Object.keys(labels).map(part => `
           <label>
             ${labels[part]}
-            <input type="color" data-part="${part}" value="${colors[part]}">
+            <input type="color"
+              data-part="${part}"
+              value="${colors[part]}">
           </label>
         `).join('')}
+
         <p id="avatar-status"></p>
       </div>
     `;
@@ -139,7 +151,8 @@ const pages = {
     app.querySelectorAll('[data-part]').forEach(input => {
       input.oninput = () => {
         colors[input.dataset.part] = input.value;
-        document.querySelector('#preview').innerHTML = avatar(colors);
+        document.querySelector('#preview').innerHTML =
+          avatar(colors);
       };
 
       input.onchange = async () => {
@@ -154,7 +167,7 @@ const pages = {
           );
 
           me.colors[part] = colors[part];
-          status.textContent = 'Awatar zapisany!';
+          status.textContent = 'Avatar saved!';
         } catch (error) {
           status.textContent = error.message;
         }
@@ -165,7 +178,8 @@ const pages = {
   async friends() {
     if (!me) return login();
 
-    app.innerHTML = '<div class="box"><h1>Znajomi</h1>Ładowanie...</div>';
+    app.innerHTML =
+      '<div class="box"><h1>Friends</h1>Loading...</div>';
 
     const requests = await run(
       db.from('friend_requests')
@@ -192,14 +206,21 @@ const pages = {
     }
 
     const getNick = id =>
-      escapeHTML(people.find(person => person.id === id)?.nick || 'Nieznany gracz');
+      escapeHTML(
+        people.find(person => person.id === id)?.nick ||
+        'Unknown player'
+      );
 
     const incoming = requests.filter(
-      request => request.receiver_id === me.id && request.status === 'pending'
+      request =>
+        request.receiver_id === me.id &&
+        request.status === 'pending'
     );
 
     const sent = requests.filter(
-      request => request.sender_id === me.id && request.status === 'pending'
+      request =>
+        request.sender_id === me.id &&
+        request.status === 'pending'
     );
 
     const accepted = requests.filter(
@@ -207,31 +228,34 @@ const pages = {
     );
 
     const rows = (items, renderItem) =>
-      items.map(renderItem).join('') || '<p>Pusto.</p>';
+      items.map(renderItem).join('') || '<p>Nothing here.</p>';
 
     app.innerHTML = `
       <div class="box">
-        <h1>Znajomi</h1>
+        <h1>Friends</h1>
         <form id="add">
-          <input name="nick" placeholder="Nazwa gracza" required>
-          <button type="submit">Wyślij zaproszenie</button>
+          <input name="nick" placeholder="Player username" required>
+          <button type="submit">Send request</button>
         </form>
         <p class="error" id="err"></p>
       </div>
 
       <div class="box">
-        <h2>Zaproszenia do Ciebie</h2>
+        <h2>Incoming requests</h2>
         ${rows(incoming, request => `
           <p>
             <b>${getNick(request.sender_id)}</b>
-            <button data-act="accept" data-id="${request.id}">Przyjmij</button>
-            <button class="alt" data-act="reject" data-id="${request.id}">Odrzuć</button>
+            <button data-act="accept" data-id="${request.id}">
+              Accept
+            </button>
+            <button class="alt" data-act="reject"
+              data-id="${request.id}">Reject</button>
           </p>
         `)}
       </div>
 
       <div class="box">
-        <h2>Twoi znajomi</h2>
+        <h2>Your friends</h2>
         ${rows(accepted, request => `
           <p>
             <b>${getNick(
@@ -244,13 +268,12 @@ const pages = {
       </div>
 
       <div class="box">
-        <h2>Wysłane zaproszenia</h2>
+        <h2>Sent requests</h2>
         ${rows(sent, request => `
           <p>
             <b>${getNick(request.receiver_id)}</b>
-            <button class="alt" data-act="cancel" data-id="${request.id}">
-              Anuluj
-            </button>
+            <button class="alt" data-act="cancel"
+              data-id="${request.id}">Cancel</button>
           </p>
         `)}
       </div>
@@ -270,9 +293,9 @@ const pages = {
               .maybeSingle()
           );
 
-          if (!other) throw new Error('Nie znaleziono gracza.');
+          if (!other) throw new Error('Player not found.');
           if (other.id === me.id) {
-            throw new Error('Nie możesz dodać samego siebie.');
+            throw new Error('You cannot add yourself.');
           }
 
           const existing = await run(
@@ -284,7 +307,7 @@ const pages = {
           );
 
           if (existing.length) {
-            throw new Error('Zaproszenie lub znajomość już istnieje.');
+            throw new Error('Request or friendship already exists.');
           }
 
           await run(
@@ -300,7 +323,9 @@ const pages = {
           await run(
             db.from('friend_requests')
               .update({
-                status: action === 'accept' ? 'accepted' : 'rejected'
+                status: action === 'accept'
+                  ? 'accepted'
+                  : 'rejected'
               })
               .eq('id', id)
               .eq('receiver_id', me.id)
@@ -330,71 +355,126 @@ const pages = {
     };
 
     app.querySelectorAll('[data-act]').forEach(button => {
-      button.onclick = () => act(button.dataset.act, button.dataset.id);
+      button.onclick = () =>
+        act(button.dataset.act, button.dataset.id);
     });
   }
 };
 
+// AUTHENTICATION
 function login() {
   app.innerHTML = `
-    <div class="box">
-      <h1>Dołącz do BetterBlox</h1>
+    <div class="box auth-box">
+      <h1>Welcome to Better18</h1>
+      <p>You Make the Game.</p>
 
-      <form id="f">
-        <input name="email" type="email" placeholder="E-mail" required>
+      <div class="auth-tabs">
+        <button type="button" id="show-login">Log In</button>
+        <button type="button" id="show-signup" class="alt">
+          Sign Up
+        </button>
+      </div>
 
-        <input
-          name="nick"
-          placeholder="Nazwa gracza (tylko przy rejestracji)"
-          pattern="[A-Za-z0-9_]{3,20}"
-        >
+      <form id="auth-form">
+        <label>
+          Username
+          <input name="nick"
+            autocomplete="username"
+            minlength="3"
+            maxlength="20"
+            pattern="[A-Za-z0-9_]{3,20}"
+            required>
+        </label>
 
-        <input
-          name="pass"
-          type="password"
-          placeholder="Hasło (min. 6 znaków)"
-          minlength="6"
-          required
-        >
+        <label>
+          Password
+          <input name="pass"
+            type="password"
+            autocomplete="current-password"
+            minlength="6"
+            required>
+        </label>
 
-        <button type="submit" value="in">Zaloguj się</button>
-        <button type="submit" value="up" class="alt">Załóż konto</button>
+        <button type="submit" id="auth-submit">Log In</button>
       </form>
 
-      <p class="error" id="err"></p>
+      <p class="error" id="auth-error" role="alert"></p>
     </div>
   `;
 
-  document.querySelector('#f').onsubmit = async event => {
+  const form = app.querySelector('#auth-form');
+  const errorBox = app.querySelector('#auth-error');
+  const submit = app.querySelector('#auth-submit');
+
+  let mode = 'login';
+
+  // Internal alias for Supabase Auth.
+  // Never displayed in the Better18 interface.
+  const toAuthEmail = nick =>
+    nick.toLowerCase() + '@accounts.better18.invalid';
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    errorBox.textContent = '';
+
+    submit.textContent =
+      mode === 'login' ? 'Log In' : 'Create Account';
+
+    form.elements.pass.autocomplete =
+      mode === 'login' ? 'current-password' : 'new-password';
+
+    app.querySelector('#show-login')
+      .classList.toggle('alt', mode !== 'login');
+
+    app.querySelector('#show-signup')
+      .classList.toggle('alt', mode !== 'signup');
+  }
+
+  app.querySelector('#show-login').onclick =
+    () => setMode('login');
+
+  app.querySelector('#show-signup').onclick =
+    () => setMode('signup');
+
+  form.onsubmit = async event => {
     event.preventDefault();
 
-    const form = event.target;
-    const email = form.email.value.trim();
-    const password = form.pass.value;
-    const nick = form.nick.value.trim().toLowerCase();
-    const action = event.submitter?.value;
-    const errorBox = document.querySelector('#err');
+    errorBox.textContent = '';
+    submit.disabled = true;
+
+    const nick = form.elements.nick.value.trim().toLowerCase();
+    const password = form.elements.pass.value;
 
     try {
-      if (action === 'up') {
-        if (!/^[a-z0-9_]{3,20}$/.test(nick)) {
-          throw new Error('Nazwa musi mieć 3-20 znaków: litery, cyfry lub _.');
-        }
+      if (!/^[a-z0-9_]{3,20}$/.test(nick)) {
+        throw new Error(
+          'Username must be 3-20 characters: letters, numbers or _.'
+        );
+      }
 
+      if (password.length < 6) {
+        throw new Error(
+          'Password must contain at least 6 characters.'
+        );
+      }
+
+      const email = toAuthEmail(nick);
+
+      if (mode === 'signup') {
         const result = await run(
           db.auth.signUp({
             email,
             password,
             options: {
-              emailRedirectTo: 'https://dawidxdlol24649-web.github.io/BetterBlox/',
               data: { nick }
             }
           })
         );
 
         if (!result.session) {
-          errorBox.textContent = 'Sprawdź e-mail i potwierdź konto.';
-          return;
+          throw new Error(
+            'Supabase did not create a session. Check email confirmation settings and alias validation.'
+          );
         }
       } else {
         await run(
@@ -408,24 +488,43 @@ function login() {
       await loadMe();
 
       if (!me) {
-        throw new Error('Nie udało się załadować profilu.');
+        throw new Error(
+          'Profile not found. Check your Supabase profiles trigger.'
+        );
       }
 
       location.hash = 'home';
       await render();
 
     } catch (error) {
-      errorBox.textContent = error.message;
+      const messages = {
+        'Invalid login credentials':
+          'Incorrect username or password.',
+
+        'User already registered':
+          'This username is already taken.',
+
+        'Database error saving new user':
+          'Could not create profile. Check your profiles trigger.'
+      };
+
+      errorBox.textContent =
+        messages[error.message] || error.message;
+
+    } finally {
+      submit.disabled = false;
     }
   };
 }
 
+// RENDER
 async function render() {
   if (!authReady) return;
 
   if (userBox) {
     userBox.innerHTML = me
-      ? `${escapeHTML(me.nick)} <button class="alt" id="logout">Wyloguj</button>`
+      ? `${escapeHTML(me.nick)}
+         <button class="alt" id="logout">Log out</button>`
       : '';
   }
 
@@ -445,17 +544,20 @@ async function render() {
   }
 
   const page = location.hash.slice(1);
-  const selected = Object.hasOwn(pages, page) ? pages[page] : pages.home;
+  const selected = Object.hasOwn(pages, page)
+    ? pages[page]
+    : pages.home;
 
   try {
     await selected();
   } catch (error) {
-    app.textContent = 'Błąd: ' + error.message;
+    app.textContent = 'Error: ' + error.message;
   }
 }
 
 addEventListener('hashchange', render);
 
+// AUTH STATE
 db.auth.onAuthStateChange((event, session) => {
   setTimeout(async () => {
     try {
@@ -464,20 +566,22 @@ db.auth.onAuthStateChange((event, session) => {
       await render();
 
       if (event === 'SIGNED_IN') {
-        console.log('BetterBlox: sesja aktywna');
+        console.log('Better18: session active');
       }
     } catch (error) {
-      app.textContent = 'Błąd Supabase: ' + error.message;
+      app.textContent = 'Supabase error: ' + error.message;
     }
   }, 0);
 });
 
+// INITIAL LOAD
 (async () => {
   try {
     await loadMe();
     authReady = true;
     await render();
   } catch (error) {
-    app.textContent = 'Błąd połączenia z Supabase: ' + error.message;
+    app.textContent =
+      'Supabase connection error: ' + error.message;
   }
 })();
