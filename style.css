@@ -20,13 +20,12 @@ body {
 
 .topbar {
   width: 100%;
-  min-height: 96px;
-  padding: 12px 5.8%;
+  min-height: 76px;
+  padding: 10px 5%;
   display: flex;
   align-items: center;
   gap: 25px;
-  background: rgba(12, 25, 28, 0.94);
-  border-bottom: 1px solid rgba(255,255,255,0.12);
+  background: #1683bd;
   position: relative;
   z-index: 5;
 }
@@ -35,55 +34,35 @@ body {
   display: flex;
   align-items: center;
   text-decoration: none;
-  flex-shrink: 0;
 }
 
 .brand-icon {
-  display: inline-block;
-  width: auto;
-  height: auto;
-  background: transparent;
-  color: #fff;
+  color: white;
   font-family: "Arial Black", Impact, sans-serif;
-  font-size: 42px;
+  font-size: 38px;
   font-weight: 1000;
   font-style: italic;
   letter-spacing: -4px;
-  line-height: 1;
-  -webkit-text-stroke: 2.5px #e3262e;
+  -webkit-text-stroke: 2px #df202b;
   paint-order: stroke fill;
-  text-shadow:
-    2px 3px 0 #a91019,
-    3px 4px 0 rgba(0,0,0,0.35);
+  text-shadow: 2px 3px 0 #a71920;
   transform: rotate(-5deg);
-  border: 0;
-  box-shadow: none;
-}
-
-.brand-name {
-  display: none !important;
 }
 
 .top-nav {
   display: flex;
-  align-items: center;
-  gap: 28px;
+  gap: 25px;
 }
 
 .top-nav a {
-  color: #d7dfe0;
-  font-size: 19px;
-  font-weight: 400;
+  color: white;
+  font-size: 17px;
   text-decoration: none;
-  padding: 12px 5px;
-}
-
-.top-nav a:first-child {
-  border-bottom: 2px solid white;
+  padding: 10px 4px;
 }
 
 .top-nav a:hover {
-  color: white;
+  text-decoration: underline;
 }
 
 .top-login {
@@ -94,27 +73,22 @@ body {
 }
 
 .top-login input {
-  width: 190px;
-  height: 48px;
-  padding: 10px 14px;
-  border: 1px solid #c9c9c9;
+  width: 145px;
+  height: 36px;
+  padding: 8px;
+  border: 1px solid #bbb;
   border-radius: 3px;
-  background: white;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .top-login button {
-  height: 48px;
-  padding: 0 18px;
+  height: 36px;
+  padding: 0 14px;
   border: 0;
   border-radius: 3px;
-  background: #00ad5c;
-  color: white;
-  font-size: 16px;
-}
-
-.top-login button:hover {
-  background: #009b51;
+  background: #eee;
+  color: #333;
+  font-weight: bold;
 }
 
 #top-login-error {
@@ -124,17 +98,14 @@ body {
 
 #app {
   width: 100%;
-  min-height: calc(100vh - 96px);
+  min-height: calc(100vh - 76px);
 }
 
 .landing {
   position: relative;
   width: 100%;
-  min-height: 790px;
-  height: calc(100vh - 96px);
-  margin: 0;
-  padding: 0;
-  display: block;
+  min-height: 720px;
+  height: calc(100vh - 76px);
 }
 
 .landing-visual {
@@ -142,20 +113,17 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: hidden;
   background-color: #1683bd;
   background-image: url("https://web.archive.org/web/20150429180252im_/http://images.rbxcdn.com/dcbdfaf1c08058e71f65c09f7b98ff04.jpg");
-  background-position: center center;
+  background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  border: 0;
 }
 
 .landing-copy {
   position: absolute;
-  left: 5.5%;
-  top: 135px;
-  bottom: auto;
+  left: 5%;
+  top: 105px;
   color: white;
   z-index: 1;
 }
@@ -163,120 +131,178 @@ body {
 .landing-copy h1 {
   margin: 0 0 8px;
   font-family: "Arial Black", Impact, sans-serif;
-  font-size: clamp(58px, 7vw, 112px);
+  font-size: clamp(52px, 6vw, 88px);
   font-weight: 1000;
   font-style: italic;
-  letter-spacing: -5px;
+  letter-spacing: -4px;
   line-height: 0.95;
   color: white;
-  -webkit-text-stroke: 4px #df202b;
+  -webkit-text-stroke: 3px #df202b;
   paint-order: stroke fill;
-  text-shadow:
-    3px 4px 0 #a71920,
-    5px 7px 0 rgba(0,0,0,0.35);
+  text-shadow: 3px 4px 0 #a71920;
 }
 
 .landing-copy p {
   display: inline-block;
-  margin: 0 0 0 110px;
-  padding: 7px 38px 10px;
-  min-width: 450px;
+  margin: 0 0 0 65px;
+  padding: 8px 22px;
   background: rgba(0, 0, 0, 0.48);
   color: white;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(23px, 3vw, 39px);
-  font-weight: 300;
-  letter-spacing: 0;
-  text-transform: none;
-  text-shadow: 1px 2px 3px rgba(0,0,0,0.45);
-  border: 0;
+  font-size: 25px;
+  font-weight: bold;
+  text-transform: uppercase;
 }
 
 .signup-card {
   position: absolute;
-  top: 0;
-  right: 6.7%;
+  top: 22px;
+  right: 5%;
   z-index: 2;
-  width: 43.5%;
-  max-width: 680px;
-  min-height: 690px;
-  margin: 0;
-  padding: 24px 36px 35px;
+  width: 370px;
+  max-width: 43%;
+  min-height: 0;
+  padding: 20px 24px;
   background: rgba(255,255,255,0.94);
-  border: 0;
-  border-radius: 0;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
 }
 
 .signup-card h2 {
-  margin: 0 0 28px;
-  color: #777;
-  font-size: clamp(22px, 2.2vw, 32px);
-  font-weight: 300;
+  margin: 0 0 16px;
+  color: #555;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 900;
   text-align: center;
   text-transform: uppercase;
-}
-
-.signup-card .tagline {
-  display: none;
 }
 
 .signup-card form {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 11px;
 }
 
 .signup-card label {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  color: #777;
-  font-size: 0;
-  font-weight: 400;
+  gap: 5px;
+  color: #555;
+  font-size: 13px;
+  font-weight: bold;
 }
 
-.signup-card input {
+.signup-card input:not([type="radio"]) {
   width: 100%;
-  height: 66px;
-  padding: 12px 18px;
-  border: 1px solid #c8c8c8;
-  border-radius: 7px;
-  background: rgba(255,255,255,0.92);
-  color: #444;
-  font-size: 21px;
-  font-weight: 300;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+  height: 39px;
+  padding: 8px 10px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  background: white;
+  color: #333;
+  font-size: 15px;
 }
 
 .signup-card input::placeholder {
-  color: #bcbcbc;
+  color: #999;
+}
+
+.signup-card fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 8px 10px 10px;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+}
+
+.signup-card legend {
+  padding: 0 5px;
+  color: #555;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.birthday-selects {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1fr;
+  gap: 7px;
+}
+
+.birthday-selects select {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 5px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  background: white;
+  color: #333;
+  font-size: 13px;
+}
+
+.gender-options {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.signup-card .gender-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  color: #444;
+  font-size: 14px;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.signup-card .gender-option input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: #1683bd;
+}
+
+.gender-option span:first-of-type {
+  font-size: 19px;
+  font-weight: bold;
 }
 
 .signup-card button {
-  min-height: 55px;
-  margin-top: 5px;
+  width: 100%;
+  min-height: 43px;
+  margin-top: 3px;
   border: 0;
-  border-radius: 4px;
-  background: #00b85c;
+  border-radius: 3px;
+  background: #00a94f;
   color: white;
-  font-size: 22px;
-  font-weight: 400;
+  font-size: 19px;
+  font-weight: bold;
   cursor: pointer;
 }
 
 .signup-card button:hover {
-  background: #00a653;
+  background: #008f43;
 }
 
-.signup-card > p:last-child {
-  margin: 18px 0 0;
+.signup-card button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.signup-login-note {
+  margin: 12px 0 0;
   color: #777;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
 .auth-error {
+  margin: 8px 0 0;
   color: #c0392b;
   font-size: 13px;
 }
@@ -356,11 +382,11 @@ footer {
   .topbar {
     flex-wrap: wrap;
     gap: 10px;
-    padding: 12px 15px;
+    padding: 10px 14px;
   }
 
   .brand-icon {
-    font-size: 35px;
+    font-size: 32px;
   }
 
   .top-nav {
@@ -368,7 +394,7 @@ footer {
   }
 
   .top-nav a {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .top-login {
@@ -384,39 +410,31 @@ footer {
   }
 
   .landing {
-    height: 950px;
-    min-height: 950px;
+    height: 850px;
+    min-height: 850px;
   }
 
   .landing-copy {
+    top: 35px;
     left: 5%;
-    top: 45px;
   }
 
   .landing-copy h1 {
-    font-size: clamp(42px, 10vw, 65px);
+    font-size: clamp(42px, 10vw, 62px);
     letter-spacing: -3px;
-    -webkit-text-stroke: 2.5px #df202b;
   }
 
   .landing-copy p {
-    min-width: 0;
-    margin-left: 25px;
-    padding: 7px 15px;
-    font-size: 19px;
+    margin-left: 20px;
+    padding: 6px 12px;
+    font-size: 16px;
   }
 
   .signup-card {
-    top: 280px;
+    top: 210px;
     right: 5%;
     width: 90%;
     max-width: none;
-    min-height: 0;
-    padding: 22px 18px;
-  }
-
-  .signup-card input {
-    height: 55px;
-    font-size: 17px;
+    padding: 18px;
   }
 }
