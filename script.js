@@ -655,4 +655,108 @@ function login() {
     try {
       if (!/^[a-z0-9_]{3,20}$/.test(nick)) throw new Error('Username must be 3-20 characters.');
       if (password.length < 6) throw new Error('Password must contain at least 6 characters.');
-      if (password !== confirmPassword) throw new Er
+            if (password !== confirmPassword) throw new Error('Passwords do not match.');
+
+      const birthday = new Date(year, month - 1, day);
+      if (!month || !day || !year ||
+          birthday.getFullYear() !== year ||
+          birthday.getMonth() !== month - 1 ||
+          birthday.getDate() !== day) {
+        throw new Error('Please enter a valid birthday.');
+      }
+
+      const { data, error } = await db.auth.signUp({
+        email: toAuthEmail(nick),
+        password
+      });
+      if (error) throw new Error(error.message);
+
+      if (!data.session) {
+        form.reset();
+        errorBox.textContent = 'Account created. Finish confirmation if required, then log in.';
+        return;
+      }
+
+      const birthdayValue = `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+
+      await run(
+        db.from('profiles')
+          .update({ birthday: birthdayValue, gender })
+          .eq('id', data.user.id)
+      );
+
+      await loadMe(data.session);
+      if (!me) throw new Error('Profile could not be loaded.');
+      await render();
+    } catch (error) {
+      errorBox.textContent = error.message || 'Could not create account.';
+    } finally {
+      button.disabled = false;
+    }
+  };
+}
+
+async function render() {
+  if (!authReady) return;
+
+  if (!me) {
+    if (userBox) userBox.innerHTML = '';
+    if (topLogin) topLogin.hidden = false;
+    login();
+    bindTopLogin();
+    return;
+  }
+
+  if (topLogin) topLogin.hidden = true;
+
+  if (userBox) {
+    userBox.innerHTML = `
+      <b>${escapeHTML(me.nick)}</b>
+      <button type="button" id="logout-button">Log Out</button>
+    `;
+
+    userBox.querySelector('#logout-button').onclick = async () => {
+      const { error } = await db.auth.signOut();
+      if (error) {
+        alert(error.message);
+        return;
+      }
+      me = null;
+      location.hash = '';
+      await render();
+    };
+  }
+
+  authenticatedShell();
+
+  const route = (location.hash || '#home').slice(1).toLowerCase();
+  const allowed = ['home', 'games', 'avatar', 'friends'];
+  const page = allowed.includes(route) ? route : 'home';
+
+  if (!allowed.includes(route)) history.replaceState(null, '', '#home');
+
+  document.querySelectorAll('.top-nav a').forEach(link => {
+    link.style.fontWeight = link.hash === '#' + page ? 'bold' : 'normal';
+  });
+
+  await pages[page]();
+}
+
+async function start() {
+  try {
+    await loadMe();
+  } catch (error) {
+    console.error('Better18 startup:', error);
+    me = null;
+  } finally {
+    authReady = true;
+    bindTopLogin();
+    await render();
+  }
+}
+
+window.addEventListener('hashchange', () => {
+  if (authReady && me) render();
+});
+
+start();
