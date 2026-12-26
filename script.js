@@ -16,6 +16,7 @@ const SUPABASE_KEY = 'sb_publishable_pgiyhRwCTbboJpBYfpRZpg_bDA6cpHQ';
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let me = null;
+let authReady = false;
 
 async function run(query) {
   const { data, error } = await query;
@@ -33,8 +34,11 @@ function escapeHTML(value) {
   })[char]);
 }
 
-async function loadMe() {
-  const { session } = await run(db.auth.getSession());
+async function loadMe(session = null) {
+  if (!session) {
+    const data = await run(db.auth.getSession());
+    session = data.session;
+  }
 
   if (!session) {
     me = null;
@@ -382,6 +386,7 @@ function login() {
             email,
             password,
             options: {
+              emailRedirectTo: 'https://dawidxdlol24649-web.github.io/BetterBlox/',
               data: { nick }
             }
           })
@@ -407,7 +412,7 @@ function login() {
       }
 
       location.hash = 'home';
-      render();
+      await render();
 
     } catch (error) {
       errorBox.textContent = error.message;
@@ -416,6 +421,8 @@ function login() {
 }
 
 async function render() {
+  if (!authReady) return;
+
   if (userBox) {
     userBox.innerHTML = me
       ? `${escapeHTML(me.nick)} <button class="alt" id="logout">Wyloguj</button>`
@@ -430,7 +437,7 @@ async function render() {
         await run(db.auth.signOut());
         me = null;
         location.hash = 'home';
-        render();
+        await render();
       } catch (error) {
         alert(error.message);
       }
@@ -449,15 +456,28 @@ async function render() {
 
 addEventListener('hashchange', render);
 
-db.auth.onAuthStateChange(async () => {
-  try {
-    await loadMe();
-    render();
-  } catch (error) {
-    app.textContent = 'Błąd Supabase: ' + error.message;
-  }
+db.auth.onAuthStateChange((event, session) => {
+  setTimeout(async () => {
+    try {
+      await loadMe(session);
+      authReady = true;
+      await render();
+
+      if (event === 'SIGNED_IN') {
+        console.log('BetterBlox: sesja aktywna');
+      }
+    } catch (error) {
+      app.textContent = 'Błąd Supabase: ' + error.message;
+    }
+  }, 0);
 });
 
-loadMe().then(render).catch(error => {
-  app.textContent = 'Błąd połączenia z Supabase: ' + error.message;
-});
+(async () => {
+  try {
+    await loadMe();
+    authReady = true;
+    await render();
+  } catch (error) {
+    app.textContent = 'Błąd połączenia z Supabase: ' + error.message;
+  }
+})();
