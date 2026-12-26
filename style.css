@@ -101,22 +101,20 @@ body {
   min-height: calc(100vh - 70px);
 }
 
-/* BANNER LEFT + REGISTER RIGHT */
+/* FULL WIDTH BANNER */
 
 .landing {
+  position: relative;
   width: 100%;
+  height: 430px;
   margin: 0;
-  padding: 24px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 420px;
-  align-items: stretch;
-  gap: 0;
+  padding: 0;
+  display: block;
 }
 
-/* HERO BANNER */
-
 .landing-visual {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 430px;
   overflow: hidden;
@@ -126,7 +124,6 @@ body {
   background-repeat: no-repeat;
   background-size: cover;
   border: 0;
-  border-right: 3px solid #0066a4;
 }
 
 .landing-copy {
@@ -135,6 +132,7 @@ body {
   bottom: 24px;
   color: white;
   text-shadow: 0 2px 4px #000;
+  z-index: 1;
 }
 
 .landing-copy h1 {
@@ -154,10 +152,14 @@ body {
   font-weight: bold;
 }
 
-/* REGISTER */
+/* REGISTER ON RIGHT */
 
 .signup-card {
-  width: 100%;
+  position: absolute;
+  top: 0;
+  right: 24px;
+  z-index: 2;
+  width: 420px;
   height: 430px;
   margin: 0;
   padding: 25px;
@@ -329,14 +331,12 @@ footer {
   }
 
   .landing {
-    grid-template-columns: 1fr;
-    padding: 12px;
+    height: auto;
+    min-height: 520px;
   }
 
   .landing-visual {
     height: 260px;
-    border-right: 0;
-    border-bottom: 3px solid #0066a4;
   }
 
   .landing-copy {
@@ -354,8 +354,12 @@ footer {
   }
 
   .signup-card {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: calc(100% - 24px);
     height: auto;
-    margin: 0;
+    margin: 272px 12px 12px;
     padding: 17px;
   }
 }
